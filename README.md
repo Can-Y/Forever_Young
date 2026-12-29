@@ -1,4 +1,4 @@
-# Zynq Retro FPGA · AX7020 V28
+# Forever_Young · AX7020 V28
 
 本项目面向 AX7020（XC7Z020-2 CLG400、1 GiB DDR），包含 21 个 PL 工程清单、Linux ARM 菜单和 Windows 上位机。工程组织参考 [ADI HDL](https://github.com/analogdevicesinc/hdl)，共享 RTL 放在 [library](library)，每个核心的设计输入放在 [projects](projects)，统一由 [build.py](build.py) 和 [Vivado Tcl](scripts/build.tcl) 重建。
 
