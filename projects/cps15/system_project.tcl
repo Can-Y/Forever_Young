@@ -1,0 +1,132 @@
+# AX7020 / CPS15
+set top v9_top
+set repo library/ip
+set drp {library/ip/ip/axi_dynclk_v1_0/src/mmcme2_drp.v}
+rtl {library/rtl/common/d78a5c64/joystick_decode.sv}
+rtl {library/rtl/common/joystick_i2c.sv}
+rtl {library/rtl/common/joystick_interface.v}
+rtl {library/rtl/common/axis_bilinear.sv}
+rtl {library/rtl/common/axis_scaler_mux.v}
+rtl {library/rtl/cps15/T80s.v}
+rtl {library/rtl/cps15/jt9346.v}
+rtl {library/rtl/cps15/jt9346_16b8b.v}
+rtl {library/rtl/cps15/jtcps15_game.v}
+rtl {library/rtl/cps15/jtcps15_sound.v}
+rtl {library/rtl/cps15/jtcps1_colmix.v}
+rtl {library/rtl/cps15/jtcps1_dma.v}
+rtl {library/rtl/cps15/jtcps1_eeprom.v}
+rtl {library/rtl/cps15/jtcps1_gfx_mappers.v}
+rtl {library/rtl/cps15/jtcps1_main.v}
+rtl {library/rtl/cps15/jtcps1_mmr.v}
+rtl {library/rtl/cps15/jtcps1_obj.v}
+rtl {library/rtl/cps15/jtcps1_obj_draw.v}
+rtl {library/rtl/cps15/jtcps1_obj_line.v}
+rtl {library/rtl/cps15/jtcps1_obj_line_table.v}
+rtl {library/rtl/cps15/jtcps1_obj_tile_match.v}
+rtl {library/rtl/cps15/jtcps1_pal.v}
+rtl {library/rtl/cps15/jtcps1_ram.v}
+rtl {library/rtl/cps15/jtcps1_romcfg.v}
+rtl {library/rtl/cps15/jtcps1_scroll.v}
+rtl {library/rtl/cps15/jtcps1_stars.v}
+rtl {library/rtl/cps15/jtcps1_tilemap.v}
+rtl {library/rtl/cps15/jtcps1_timing.v}
+rtl {library/rtl/cps15/jtcps1_video.v}
+rtl {library/rtl/cps15/jtcps1_vram.v}
+rtl {library/rtl/cps15/jtdsp16.v}
+rtl {library/rtl/cps15/jtdsp16_ctrl.v}
+rtl {library/rtl/cps15/jtdsp16_dau.v}
+rtl {library/rtl/cps15/jtdsp16_div.v}
+rtl {library/rtl/cps15/jtdsp16_pio.v}
+rtl {library/rtl/cps15/jtdsp16_ram.v}
+rtl {library/rtl/cps15/jtdsp16_ram_aau.v}
+rtl {library/rtl/cps15/jtdsp16_rom.v}
+rtl {library/rtl/cps15/jtdsp16_rom_aau.v}
+rtl {library/rtl/cps15/jtdsp16_rsel.v}
+rtl {library/rtl/cps15/jtdsp16_sio.v}
+rtl {library/rtl/cps15/jtframe_68kdma.v}
+rtl {library/rtl/cps15/jtframe_68kdtack_cen.v}
+rtl {library/rtl/cps15/jtframe_bcd_cnt.v}
+rtl {library/rtl/cps15/jtframe_dual_ram.v}
+rtl {library/rtl/cps15/jtframe_dual_ram16.v}
+rtl {library/rtl/cps15/jtframe_dualwr_ram.v}
+rtl {library/rtl/cps15/jtframe_freqinfo.v}
+rtl {library/rtl/cps15/jtframe_kabuki.v}
+rtl {library/rtl/cps15/jtframe_okdly.v}
+rtl {library/rtl/cps15/jtframe_ram.v}
+rtl {library/rtl/cps15/jtframe_sh.v}
+rtl {library/rtl/cps15/jtframe_z80.v}
+rtl {library/rtl/cps15/jtframe_z80wait.v}
+rtl {library/rtl/cps15/cps15_monitor.sv}
+rtl {library/rtl/cps15/cps_axis.sv}
+rtl {library/rtl/cps15/cps_boot.sv}
+rtl {library/rtl/cps15/cps_cache.sv}
+rtl {library/rtl/cps15/cps_clocks.sv}
+rtl {library/rtl/common/cps_mailbox.sv}
+rtl {library/rtl/cps15/cps_pad.sv}
+rtl {library/rtl/cps15/cps_ram.sv}
+rtl {library/rtl/cps15/cps_reader.sv}
+rtl {library/rtl/cps15/cps_top.sv}
+rtl {library/rtl/cps15/fx68k.sv}
+rtl {library/rtl/cps15/fx68kAlu.sv}
+rtl {library/rtl/common/sms_async_mailbox.sv}
+rtl {library/rtl/common/sms_frame_token.sv}
+rtl {library/rtl/cps15/sms_platform_candidate.sv}
+rtl {library/rtl/common/sms_video_cdc_xpm.sv}
+rtl {library/rtl/cps15/uaddrPla.sv}
+rtl {library/rtl/cps15/sms_managed_bd_v2.v}
+rtl {library/rtl/cps15/sms_mailbox_regs.sv}
+rtl {library/rtl/common/sms_mailbox_bd.v}
+rtl {library/rtl/common/0663615e/sms_button_cdc.v}
+rtl {library/rtl/common/sms_capture_regs.v}
+rtl {library/rtl/common/sms_capture_release_guard.v}
+rtl {library/rtl/common/sms_vdma_write_monitor.v}
+rtl {library/rtl/common/gba_axi_write_fence.sv}
+rtl {library/rtl/common/sms_axi_write_tap.v}
+rtl {library/rtl/common/sms_write_status_cdc.v}
+rtl {library/rtl/common/sms_fault_or.v}
+rtl {library/rtl/common/sms_clock_monitored.v}
+rtl {library/rtl/common/sms_lock_supervisor.v}
+rtl {library/rtl/common/sms_rom_fail_guard.sv}
+rtl {library/rtl/common/sms_rom_guard_bd.v}
+rtl {library/rtl/common/1ed11c9c/sms_static_clock_monitored.v}
+rtl {library/rtl/common/sms_ready_and.v}
+rtl {library/rtl/common/sms_clock_watchdog.v}
+rtl {library/rtl/common/sms_capture_inhibit.v}
+rtl {library/rtl/common/sms_axi_read_retire.sv}
+rtl {library/rtl/common/sms_axi_read_tap.v}
+rtl {library/rtl/common/sms_usb_abi32.sv} file_type {Verilog}
+rtl {library/rtl/common/sms_usr_access.v}
+rtl {library/rtl/common/sms_usb_full_select.v}
+rtl {library/rtl/common/sms_fatal_source.v}
+rtl {library/rtl/common/sms_boot_reset_source.v}
+rtl {library/rtl/common/sms_vdma_boot_reset.v}
+rtl {library/rtl/common/sms_vdma_axis_boot_gate.v}
+rtl {library/rtl/common/sms_axil_fence_ctrl.v}
+rtl {library/rtl/common/sms_vdma_halted_evidence.v}
+rtl {library/rtl/common/sms_vdma_lite_tap.v}
+rtl {library/rtl/common/sms_vdma_resetn_sync.v}
+rtl {library/rtl/common/sms_vdma_converter_reset.v}
+rtl {library/rtl/common/ee097d87/snes_capture_transaction.sv}
+rtl {library/rtl/common/33da0005/sms_capture_transaction_bd.v}
+rtl {library/rtl/common/sms_capture_stop_proof.v}
+rtl {library/rtl/common/sms_capture_arm_source.v}
+rtl {library/rtl/common/sms_mm_lite_tap.v}
+rtl {library/rtl/common/tv24_link.v}
+rtl {library/rtl/common/tv24_pixels.v}
+rtl {library/rtl/common/tv24_regs.v}
+rtl {library/rtl/cps15/v9_bd.v}
+rtl {library/rtl/common/pcm_axi.sv}
+rtl {library/rtl/cps15/v9_top.v}
+rtl {library/data/common/microrom.mem}
+rtl {library/data/common/nanorom.mem}
+rtl {library/data/common/jt6295_up4.hex}
+rtl {library/data/common/jt6295_up4_soft.hex}
+rtl {library/data/common/pal_lut.hex}
+design_bd {library/bd/common/design_1.bd}
+constraint {library/xdc/common/hdmi_out.xdc} used_in {synthesis implementation}
+constraint {library/xdc/common/ax7020_joystick_3v3.xdc} used_in {synthesis implementation}
+constraint {library/xdc/common/ax7020_scaler_cdc.xdc} used_in {implementation}
+constraint {library/xdc/common/sms_usr_access_timestamp.xdc} used_in {implementation}
+constraint {library/xdc/common/sms_usb_abi32_cdc.xdc} used_in {implementation}
+constraint {library/xdc/common/sms_hdmi_serial_clock.xdc} used_in {implementation}
+constraint {library/xdc/common/sms_candidate_cdc_timing.xdc} used_in {implementation}

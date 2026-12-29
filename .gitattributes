@@ -1,0 +1,8 @@
+# Preserve checked input bytes across Windows and Linux clones.
+* -text
+*.py text eol=lf
+*.tcl text eol=lf
+*.md text eol=lf
+Makefile text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf

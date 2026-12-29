@@ -1,0 +1,768 @@
+// SMS_MiSTer + TV11 port. See NOTICES.txt for original credits and terms.
+module evolution_rom_address_Brtl
+  (input  [7:0] evolution_game_bank61,
+   input  [7:0] evolution_game_bank62,
+   input  [7:0] evolution_prev_game_bank61,
+   input  [7:0] evolution_prev_game_bank62,
+   input  [15:0] evolution_launch_fetch_addr,
+   input  [7:0] evolution_3ffe,
+   input  mapper_evolution,
+   input  [21:0] rom_a_i,
+   output [23:0] rom_a);
+  wire [15:0] evolution_game_select;
+  wire [15:0] evolution_effective_game_select;
+  wire [15:0] evolution_selector_page;
+  wire [15:0] evolution_game_page;
+  wire [15:0] n5384;
+  wire n5387;
+  wire n5389;
+  wire n5390;
+  wire [15:0] n5391;
+  wire n5394;
+  wire n5396;
+  wire n5397;
+  wire [15:0] n5398;
+  wire n5401;
+  wire n5403;
+  wire n5404;
+  wire [15:0] n5405;
+  wire n5408;
+  wire n5410;
+  wire n5411;
+  wire [15:0] n5412;
+  wire n5415;
+  wire n5417;
+  wire n5418;
+  wire [15:0] n5419;
+  wire n5422;
+  wire [15:0] n5423;
+  wire n5425;
+  wire n5426;
+  wire [15:0] n5427;
+  wire n5430;
+  wire n5433;
+  wire n5436;
+  wire n5439;
+  wire n5442;
+  wire n5445;
+  wire n5448;
+  wire n5451;
+  wire n5454;
+  wire n5457;
+  wire n5460;
+  wire n5463;
+  wire n5466;
+  wire n5469;
+  wire n5472;
+  wire n5475;
+  wire n5478;
+  wire n5481;
+  wire n5484;
+  wire n5487;
+  wire n5490;
+  wire n5493;
+  wire n5496;
+  wire n5499;
+  wire n5502;
+  wire n5505;
+  wire n5508;
+  wire n5511;
+  wire n5514;
+  wire n5517;
+  wire n5520;
+  wire n5523;
+  wire n5524;
+  wire n5525;
+  wire n5526;
+  wire n5527;
+  wire n5528;
+  wire [1:0] n5529;
+  wire n5530;
+  wire n5531;
+  wire n5532;
+  wire n5533;
+  wire n5534;
+  wire n5535;
+  wire n5536;
+  wire n5537;
+  wire n5538;
+  wire n5539;
+  wire n5540;
+  wire [2:0] n5541;
+  wire [4:0] n5542;
+  wire [7:0] n5543;
+  wire [15:0] n5544;
+  wire [31:0] n5545;
+  reg [15:0] n5546;
+  wire n5554;
+  wire n5557;
+  wire n5560;
+  wire n5563;
+  wire n5566;
+  wire n5569;
+  wire n5572;
+  wire n5575;
+  wire n5578;
+  wire n5581;
+  wire n5584;
+  wire n5587;
+  wire n5590;
+  wire n5593;
+  wire n5596;
+  wire n5599;
+  wire n5602;
+  wire n5605;
+  wire n5608;
+  wire n5611;
+  wire n5614;
+  wire n5617;
+  wire n5620;
+  wire n5623;
+  wire n5626;
+  wire n5629;
+  wire n5632;
+  wire n5635;
+  wire n5638;
+  wire n5641;
+  wire n5644;
+  wire n5647;
+  wire n5650;
+  wire n5653;
+  wire n5656;
+  wire n5659;
+  wire n5662;
+  wire n5665;
+  wire n5668;
+  wire n5671;
+  wire n5674;
+  wire n5677;
+  wire n5680;
+  wire n5683;
+  wire n5686;
+  wire n5689;
+  wire n5692;
+  wire n5695;
+  wire n5698;
+  wire n5701;
+  wire n5704;
+  wire n5707;
+  wire n5710;
+  wire n5713;
+  wire n5716;
+  wire n5719;
+  wire n5722;
+  wire n5725;
+  wire n5728;
+  wire n5731;
+  wire n5734;
+  wire n5737;
+  wire n5740;
+  wire n5743;
+  wire n5746;
+  wire n5749;
+  wire n5752;
+  wire n5755;
+  wire n5758;
+  wire n5761;
+  wire n5764;
+  wire n5767;
+  wire n5770;
+  wire n5773;
+  wire n5776;
+  wire n5779;
+  wire n5782;
+  wire n5785;
+  wire n5788;
+  wire n5791;
+  wire n5794;
+  wire n5797;
+  wire n5800;
+  wire n5803;
+  wire n5806;
+  wire n5809;
+  wire n5812;
+  wire n5815;
+  wire n5818;
+  wire n5821;
+  wire n5824;
+  wire n5827;
+  wire n5830;
+  wire n5833;
+  wire n5836;
+  wire n5839;
+  wire n5842;
+  wire n5845;
+  wire n5848;
+  wire n5851;
+  wire n5854;
+  wire n5857;
+  wire n5860;
+  wire n5863;
+  wire n5866;
+  wire [104:0] n5867;
+  reg [15:0] n5868;
+  wire [23:0] n5870;
+  wire [19:0] n5871;
+  wire [23:0] n5872;
+  wire [23:0] n5873;
+  wire n5875;
+  wire n5877;
+  wire n5878;
+  wire n5880;
+  wire n5881;
+  wire n5882;
+  wire [23:0] n5883;
+  wire [23:0] n5884;
+  assign rom_a = n5883; //(module output)
+  // upstream/rtl/evolution_rom_address:20
+  assign evolution_game_select = n5384; // (signal)
+  // upstream/rtl/evolution_rom_address:21
+  assign evolution_effective_game_select = n5391; // (signal)
+  // upstream/rtl/evolution_rom_address:22
+  assign evolution_selector_page = n5546; // (signal)
+  // upstream/rtl/evolution_rom_address:23
+  assign evolution_game_page = n5868; // (signal)
+  // upstream/rtl/evolution_rom_address:99
+  assign n5384 = {evolution_game_bank62, evolution_game_bank61};
+  // upstream/rtl/evolution_rom_address:105
+  assign n5387 = evolution_game_select == 16'b0100100000000000;
+  // upstream/rtl/evolution_rom_address:105
+  assign n5389 = evolution_3ffe == 8'b10010111;
+  // upstream/rtl/evolution_rom_address:105
+  assign n5390 = n5389 & n5387;
+  // upstream/rtl/evolution_rom_address:105
+  assign n5391 = n5390 ? 16'b0010100000000000 : n5398;
+  // upstream/rtl/evolution_rom_address:108
+  assign n5394 = evolution_game_select == 16'b0100110000000000;
+  // upstream/rtl/evolution_rom_address:109
+  assign n5396 = evolution_launch_fetch_addr == 16'b0010000010111000;
+  // upstream/rtl/evolution_rom_address:108
+  assign n5397 = n5396 & n5394;
+  // upstream/rtl/evolution_rom_address:105
+  assign n5398 = n5397 ? 16'b0010110000000000 : n5405;
+  // upstream/rtl/evolution_rom_address:110
+  assign n5401 = evolution_game_select == 16'b0100111000000000;
+  // upstream/rtl/evolution_rom_address:111
+  assign n5403 = evolution_launch_fetch_addr == 16'b0010000011001000;
+  // upstream/rtl/evolution_rom_address:110
+  assign n5404 = n5403 & n5401;
+  // upstream/rtl/evolution_rom_address:109
+  assign n5405 = n5404 ? 16'b0010111000000000 : n5412;
+  // upstream/rtl/evolution_rom_address:112
+  assign n5408 = evolution_game_select == 16'b0101001000000000;
+  // upstream/rtl/evolution_rom_address:113
+  assign n5410 = evolution_launch_fetch_addr == 16'b0010000011011000;
+  // upstream/rtl/evolution_rom_address:112
+  assign n5411 = n5410 & n5408;
+  // upstream/rtl/evolution_rom_address:111
+  assign n5412 = n5411 ? 16'b0011001000000000 : n5419;
+  // upstream/rtl/evolution_rom_address:114
+  assign n5415 = evolution_game_select == 16'b0110100000000000;
+  // upstream/rtl/evolution_rom_address:115
+  assign n5417 = evolution_launch_fetch_addr == 16'b0010001101011000;
+  // upstream/rtl/evolution_rom_address:114
+  assign n5418 = n5417 & n5415;
+  // upstream/rtl/evolution_rom_address:113
+  assign n5419 = n5418 ? 16'b1010100010000000 : n5427;
+  // upstream/rtl/evolution_rom_address:116
+  assign n5422 = evolution_game_select == 16'b0100100000000000;
+  // upstream/rtl/evolution_rom_address:117
+  assign n5423 = {evolution_prev_game_bank62, evolution_prev_game_bank61};
+  // upstream/rtl/evolution_rom_address:117
+  assign n5425 = n5423 == 16'b0010100000000000;
+  // upstream/rtl/evolution_rom_address:116
+  assign n5426 = n5425 & n5422;
+  // upstream/rtl/evolution_rom_address:115
+  assign n5427 = n5426 ? 16'b0010100000000000 : evolution_game_select;
+  // upstream/rtl/evolution_rom_address:120
+  assign n5430 = evolution_effective_game_select == 16'b0010000110000000;
+  // upstream/rtl/evolution_rom_address:121
+  assign n5433 = evolution_effective_game_select == 16'b0010000111000000;
+  // upstream/rtl/evolution_rom_address:122
+  assign n5436 = evolution_effective_game_select == 16'b0011000001000000;
+  // upstream/rtl/evolution_rom_address:123
+  assign n5439 = evolution_effective_game_select == 16'b0101011001000000;
+  // upstream/rtl/evolution_rom_address:124
+  assign n5442 = evolution_effective_game_select == 16'b0101110001000000;
+  // upstream/rtl/evolution_rom_address:125
+  assign n5445 = evolution_effective_game_select == 16'b0100000000000000;
+  // upstream/rtl/evolution_rom_address:126
+  assign n5448 = evolution_effective_game_select == 16'b0010010000000000;
+  // upstream/rtl/evolution_rom_address:127
+  assign n5451 = evolution_effective_game_select == 16'b0010100000000000;
+  // upstream/rtl/evolution_rom_address:128
+  assign n5454 = evolution_effective_game_select == 16'b0010110000000000;
+  // upstream/rtl/evolution_rom_address:129
+  assign n5457 = evolution_effective_game_select == 16'b0011001000000000;
+  // upstream/rtl/evolution_rom_address:130
+  assign n5460 = evolution_effective_game_select == 16'b0101010000000000;
+  // upstream/rtl/evolution_rom_address:131
+  assign n5463 = evolution_effective_game_select == 16'b0101100000000000;
+  // upstream/rtl/evolution_rom_address:132
+  assign n5466 = evolution_effective_game_select == 16'b0100001000000000;
+  // upstream/rtl/evolution_rom_address:133
+  assign n5469 = evolution_effective_game_select == 16'b0100011000000000;
+  // upstream/rtl/evolution_rom_address:134
+  assign n5472 = evolution_effective_game_select == 16'b0100100000000000;
+  // upstream/rtl/evolution_rom_address:135
+  assign n5475 = evolution_effective_game_select == 16'b0110100000000000;
+  // upstream/rtl/evolution_rom_address:136
+  assign n5478 = evolution_effective_game_select == 16'b0100110000000000;
+  // upstream/rtl/evolution_rom_address:137
+  assign n5481 = evolution_effective_game_select == 16'b0100111000000000;
+  // upstream/rtl/evolution_rom_address:138
+  assign n5484 = evolution_effective_game_select == 16'b0101000000000000;
+  // upstream/rtl/evolution_rom_address:139
+  assign n5487 = evolution_effective_game_select == 16'b0101001000000000;
+  // upstream/rtl/evolution_rom_address:140
+  assign n5490 = evolution_effective_game_select == 16'b0100110111000000;
+  // upstream/rtl/evolution_rom_address:141
+  assign n5493 = evolution_effective_game_select == 16'b1000111110000000;
+  // upstream/rtl/evolution_rom_address:142
+  assign n5496 = evolution_effective_game_select == 16'b1001100110000000;
+  // upstream/rtl/evolution_rom_address:143
+  assign n5499 = evolution_effective_game_select == 16'b1001010001000000;
+  // upstream/rtl/evolution_rom_address:144
+  assign n5502 = evolution_effective_game_select == 16'b1001010101000000;
+  // upstream/rtl/evolution_rom_address:145
+  assign n5505 = evolution_effective_game_select == 16'b1011110011000000;
+  // upstream/rtl/evolution_rom_address:146
+  assign n5508 = evolution_effective_game_select == 16'b1011111000000000;
+  // upstream/rtl/evolution_rom_address:147
+  assign n5511 = evolution_effective_game_select == 16'b1010000100000000;
+  // upstream/rtl/evolution_rom_address:148
+  assign n5514 = evolution_effective_game_select == 16'b1010000000000000;
+  // upstream/rtl/evolution_rom_address:149
+  assign n5517 = evolution_effective_game_select == 16'b1010010101000000;
+  // upstream/rtl/evolution_rom_address:150
+  assign n5520 = evolution_effective_game_select == 16'b0110000000000000;
+  // upstream/rtl/evolution_rom_address:151
+  assign n5523 = evolution_effective_game_select == 16'b1010001000000000;
+  // upstream/rtl/evolution_rom_address:152
+  assign n5524 = evolution_game_bank62[7]; // extract
+  // upstream/rtl/evolution_rom_address:153
+  assign n5525 = evolution_game_bank61[7]; // extract
+  // upstream/rtl/evolution_rom_address:153
+  assign n5526 = evolution_game_bank62[6]; // extract
+  // upstream/rtl/evolution_rom_address:153
+  assign n5527 = n5525 ^ n5526;
+  // upstream/rtl/evolution_rom_address:153
+  assign n5528 = ~n5527;
+  // upstream/rtl/evolution_rom_address:152
+  assign n5529 = {n5524, n5528};
+  // upstream/rtl/evolution_rom_address:154
+  assign n5530 = evolution_game_bank61[6]; // extract
+  // upstream/rtl/evolution_rom_address:154
+  assign n5531 = evolution_game_bank61[7]; // extract
+  // upstream/rtl/evolution_rom_address:154
+  assign n5532 = n5530 ^ n5531;
+  // upstream/rtl/evolution_rom_address:155
+  assign n5533 = evolution_game_bank62[0]; // extract
+  // upstream/rtl/evolution_rom_address:154
+  assign n5534 = n5532 ^ n5533;
+  // upstream/rtl/evolution_rom_address:155
+  assign n5535 = evolution_game_bank62[5]; // extract
+  // upstream/rtl/evolution_rom_address:155
+  assign n5536 = n5534 ^ n5535;
+  // upstream/rtl/evolution_rom_address:156
+  assign n5537 = evolution_game_bank62[6]; // extract
+  // upstream/rtl/evolution_rom_address:155
+  assign n5538 = n5536 ^ n5537;
+  // upstream/rtl/evolution_rom_address:156
+  assign n5539 = evolution_game_bank62[7]; // extract
+  // upstream/rtl/evolution_rom_address:156
+  assign n5540 = n5538 ^ n5539;
+  // upstream/rtl/evolution_rom_address:153
+  assign n5541 = {n5529, n5540};
+  // upstream/rtl/evolution_rom_address:157
+  assign n5542 = evolution_game_bank62[4:0]; // extract
+  // upstream/rtl/evolution_rom_address:156
+  assign n5543 = {n5541, n5542};
+  // upstream/rtl/evolution_rom_address:157
+  assign n5544 = {n5543, evolution_game_bank61};
+  // upstream/rtl/evolution_rom_address:119
+  assign n5545 = {n5523, n5520, n5517, n5514, n5511, n5508, n5505, n5502, n5499, n5496, n5493, n5490, n5487, n5484, n5481, n5478, n5475, n5472, n5469, n5466, n5463, n5460, n5457, n5454, n5451, n5448, n5445, n5442, n5439, n5436, n5433, n5430};
+  // upstream/rtl/evolution_rom_address:119
+  always @*
+    case (n5545)
+      32'b10000000000000000000000000000000: n5546 = 16'b1110001000000000;
+      32'b01000000000000000000000000000000: n5546 = 16'b1010000000000000;
+      32'b00100000000000000000000000000000: n5546 = 16'b1110010101000000;
+      32'b00010000000000000000000000000000: n5546 = 16'b1110000000000000;
+      32'b00001000000000000000000000000000: n5546 = 16'b1110000100000000;
+      32'b00000100000000000000000000000000: n5546 = 16'b1101111000000000;
+      32'b00000010000000000000000000000000: n5546 = 16'b1101110011000000;
+      32'b00000001000000000000000000000000: n5546 = 16'b1101010101000000;
+      32'b00000000100000000000000000000000: n5546 = 16'b1101010001000000;
+      32'b00000000010000000000000000000000: n5546 = 16'b1011100110000000;
+      32'b00000000001000000000000000000000: n5546 = 16'b1100111110000000;
+      32'b00000000000100000000000000000000: n5546 = 16'b0000110111000000;
+      32'b00000000000010000000000000000000: n5546 = 16'b0101001000000000;
+      32'b00000000000001000000000000000000: n5546 = 16'b0101000000000000;
+      32'b00000000000000100000000000000000: n5546 = 16'b0100111000000000;
+      32'b00000000000000010000000000000000: n5546 = 16'b0100110000000000;
+      32'b00000000000000001000000000000000: n5546 = 16'b0100100000000000;
+      32'b00000000000000000100000000000000: n5546 = 16'b0100100000000000;
+      32'b00000000000000000010000000000000: n5546 = 16'b0100011000000000;
+      32'b00000000000000000001000000000000: n5546 = 16'b0100001000000000;
+      32'b00000000000000000000100000000000: n5546 = 16'b0011100000000000;
+      32'b00000000000000000000010000000000: n5546 = 16'b0011010000000000;
+      32'b00000000000000000000001000000000: n5546 = 16'b0011001000000000;
+      32'b00000000000000000000000100000000: n5546 = 16'b0010110000000000;
+      32'b00000000000000000000000010000000: n5546 = 16'b0010100000000000;
+      32'b00000000000000000000000001000000: n5546 = 16'b0010010000000000;
+      32'b00000000000000000000000000100000: n5546 = 16'b0010000000000000;
+      32'b00000000000000000000000000010000: n5546 = 16'b0001110001000000;
+      32'b00000000000000000000000000001000: n5546 = 16'b0001011001000000;
+      32'b00000000000000000000000000000100: n5546 = 16'b0001000001000000;
+      32'b00000000000000000000000000000010: n5546 = 16'b0000000111000000;
+      32'b00000000000000000000000000000001: n5546 = 16'b0000000110000000;
+      default: n5546 = n5544;
+    endcase
+  // upstream/rtl/evolution_rom_address:34
+  assign n5554 = evolution_launch_fetch_addr == 16'b0001111111011000;
+  // upstream/rtl/evolution_rom_address:34
+  assign n5557 = evolution_launch_fetch_addr == 16'b0001111111101000;
+  // upstream/rtl/evolution_rom_address:35
+  assign n5560 = evolution_launch_fetch_addr == 16'b0001111111111000;
+  // upstream/rtl/evolution_rom_address:35
+  assign n5563 = evolution_launch_fetch_addr == 16'b0010000000001000;
+  // upstream/rtl/evolution_rom_address:36
+  assign n5566 = evolution_launch_fetch_addr == 16'b0010000000011000;
+  // upstream/rtl/evolution_rom_address:36
+  assign n5569 = evolution_launch_fetch_addr == 16'b0010000000101000;
+  // upstream/rtl/evolution_rom_address:37
+  assign n5572 = evolution_launch_fetch_addr == 16'b0010000000111000;
+  // upstream/rtl/evolution_rom_address:37
+  assign n5575 = evolution_launch_fetch_addr == 16'b0010000001001000;
+  // upstream/rtl/evolution_rom_address:38
+  assign n5578 = evolution_launch_fetch_addr == 16'b0010000001011000;
+  // upstream/rtl/evolution_rom_address:38
+  assign n5581 = evolution_launch_fetch_addr == 16'b0010000001101000;
+  // upstream/rtl/evolution_rom_address:39
+  assign n5584 = evolution_launch_fetch_addr == 16'b0010000001111000;
+  // upstream/rtl/evolution_rom_address:39
+  assign n5587 = evolution_launch_fetch_addr == 16'b0010000010001000;
+  // upstream/rtl/evolution_rom_address:40
+  assign n5590 = evolution_launch_fetch_addr == 16'b0010000010011000;
+  // upstream/rtl/evolution_rom_address:40
+  assign n5593 = evolution_launch_fetch_addr == 16'b0010000010101000;
+  // upstream/rtl/evolution_rom_address:41
+  assign n5596 = evolution_launch_fetch_addr == 16'b0010000010111000;
+  // upstream/rtl/evolution_rom_address:41
+  assign n5599 = evolution_launch_fetch_addr == 16'b0010000011001000;
+  // upstream/rtl/evolution_rom_address:42
+  assign n5602 = evolution_launch_fetch_addr == 16'b0010000011011000;
+  // upstream/rtl/evolution_rom_address:42
+  assign n5605 = evolution_launch_fetch_addr == 16'b0010000011101000;
+  // upstream/rtl/evolution_rom_address:43
+  assign n5608 = evolution_launch_fetch_addr == 16'b0010000011111000;
+  // upstream/rtl/evolution_rom_address:43
+  assign n5611 = evolution_launch_fetch_addr == 16'b0010000100001000;
+  // upstream/rtl/evolution_rom_address:44
+  assign n5614 = evolution_launch_fetch_addr == 16'b0010000100011000;
+  // upstream/rtl/evolution_rom_address:44
+  assign n5617 = evolution_launch_fetch_addr == 16'b0010000100101000;
+  // upstream/rtl/evolution_rom_address:45
+  assign n5620 = evolution_launch_fetch_addr == 16'b0010000100111000;
+  // upstream/rtl/evolution_rom_address:45
+  assign n5623 = evolution_launch_fetch_addr == 16'b0010000101001000;
+  // upstream/rtl/evolution_rom_address:46
+  assign n5626 = evolution_launch_fetch_addr == 16'b0010000101011000;
+  // upstream/rtl/evolution_rom_address:46
+  assign n5629 = evolution_launch_fetch_addr == 16'b0010000101101000;
+  // upstream/rtl/evolution_rom_address:47
+  assign n5632 = evolution_launch_fetch_addr == 16'b0010000101111000;
+  // upstream/rtl/evolution_rom_address:47
+  assign n5635 = evolution_launch_fetch_addr == 16'b0010000110001000;
+  // upstream/rtl/evolution_rom_address:48
+  assign n5638 = evolution_launch_fetch_addr == 16'b0010000110011000;
+  // upstream/rtl/evolution_rom_address:48
+  assign n5641 = evolution_launch_fetch_addr == 16'b0010000110101000;
+  // upstream/rtl/evolution_rom_address:49
+  assign n5644 = evolution_launch_fetch_addr == 16'b0010000110111000;
+  // upstream/rtl/evolution_rom_address:49
+  assign n5647 = evolution_launch_fetch_addr == 16'b0010000111001000;
+  // upstream/rtl/evolution_rom_address:50
+  assign n5650 = evolution_launch_fetch_addr == 16'b0010000111011000;
+  // upstream/rtl/evolution_rom_address:50
+  assign n5653 = evolution_launch_fetch_addr == 16'b0010000111101000;
+  // upstream/rtl/evolution_rom_address:51
+  assign n5656 = evolution_launch_fetch_addr == 16'b0010000111111000;
+  // upstream/rtl/evolution_rom_address:51
+  assign n5659 = evolution_launch_fetch_addr == 16'b0010001000001000;
+  // upstream/rtl/evolution_rom_address:52
+  assign n5662 = evolution_launch_fetch_addr == 16'b0010001000011000;
+  // upstream/rtl/evolution_rom_address:52
+  assign n5665 = evolution_launch_fetch_addr == 16'b0010001000101000;
+  // upstream/rtl/evolution_rom_address:53
+  assign n5668 = evolution_launch_fetch_addr == 16'b0010001000111000;
+  // upstream/rtl/evolution_rom_address:53
+  assign n5671 = evolution_launch_fetch_addr == 16'b0010001001001000;
+  // upstream/rtl/evolution_rom_address:54
+  assign n5674 = evolution_launch_fetch_addr == 16'b0010001001011000;
+  // upstream/rtl/evolution_rom_address:54
+  assign n5677 = evolution_launch_fetch_addr == 16'b0010001001101000;
+  // upstream/rtl/evolution_rom_address:55
+  assign n5680 = evolution_launch_fetch_addr == 16'b0010001001111000;
+  // upstream/rtl/evolution_rom_address:55
+  assign n5683 = evolution_launch_fetch_addr == 16'b0010001010001000;
+  // upstream/rtl/evolution_rom_address:56
+  assign n5686 = evolution_launch_fetch_addr == 16'b0010001010011000;
+  // upstream/rtl/evolution_rom_address:56
+  assign n5689 = evolution_launch_fetch_addr == 16'b0010001010101000;
+  // upstream/rtl/evolution_rom_address:57
+  assign n5692 = evolution_launch_fetch_addr == 16'b0010001010111000;
+  // upstream/rtl/evolution_rom_address:57
+  assign n5695 = evolution_launch_fetch_addr == 16'b0010001011001000;
+  // upstream/rtl/evolution_rom_address:58
+  assign n5698 = evolution_launch_fetch_addr == 16'b0010001011011000;
+  // upstream/rtl/evolution_rom_address:58
+  assign n5701 = evolution_launch_fetch_addr == 16'b0010001011101000;
+  // upstream/rtl/evolution_rom_address:59
+  assign n5704 = evolution_launch_fetch_addr == 16'b0010001011111000;
+  // upstream/rtl/evolution_rom_address:59
+  assign n5707 = evolution_launch_fetch_addr == 16'b0010001100001000;
+  // upstream/rtl/evolution_rom_address:60
+  assign n5710 = evolution_launch_fetch_addr == 16'b0010001100011000;
+  // upstream/rtl/evolution_rom_address:60
+  assign n5713 = evolution_launch_fetch_addr == 16'b0010001100101000;
+  // upstream/rtl/evolution_rom_address:61
+  assign n5716 = evolution_launch_fetch_addr == 16'b0010001100111000;
+  // upstream/rtl/evolution_rom_address:61
+  assign n5719 = evolution_launch_fetch_addr == 16'b0010001101001000;
+  // upstream/rtl/evolution_rom_address:62
+  assign n5722 = evolution_launch_fetch_addr == 16'b0010001101011000;
+  // upstream/rtl/evolution_rom_address:62
+  assign n5725 = evolution_launch_fetch_addr == 16'b0010001101101000;
+  // upstream/rtl/evolution_rom_address:63
+  assign n5728 = evolution_launch_fetch_addr == 16'b0010001101111000;
+  // upstream/rtl/evolution_rom_address:63
+  assign n5731 = evolution_launch_fetch_addr == 16'b0010001110001000;
+  // upstream/rtl/evolution_rom_address:64
+  assign n5734 = evolution_launch_fetch_addr == 16'b0010001110011000;
+  // upstream/rtl/evolution_rom_address:64
+  assign n5737 = evolution_launch_fetch_addr == 16'b0010001110101000;
+  // upstream/rtl/evolution_rom_address:65
+  assign n5740 = evolution_launch_fetch_addr == 16'b0010001110111000;
+  // upstream/rtl/evolution_rom_address:65
+  assign n5743 = evolution_launch_fetch_addr == 16'b0010001111001000;
+  // upstream/rtl/evolution_rom_address:66
+  assign n5746 = evolution_launch_fetch_addr == 16'b0010001111011000;
+  // upstream/rtl/evolution_rom_address:66
+  assign n5749 = evolution_launch_fetch_addr == 16'b0010001111101000;
+  // upstream/rtl/evolution_rom_address:67
+  assign n5752 = evolution_launch_fetch_addr == 16'b0010001111111000;
+  // upstream/rtl/evolution_rom_address:67
+  assign n5755 = evolution_launch_fetch_addr == 16'b0010010000001000;
+  // upstream/rtl/evolution_rom_address:68
+  assign n5758 = evolution_launch_fetch_addr == 16'b0010010000011000;
+  // upstream/rtl/evolution_rom_address:68
+  assign n5761 = evolution_launch_fetch_addr == 16'b0010010000101000;
+  // upstream/rtl/evolution_rom_address:69
+  assign n5764 = evolution_launch_fetch_addr == 16'b0010010000111000;
+  // upstream/rtl/evolution_rom_address:69
+  assign n5767 = evolution_launch_fetch_addr == 16'b0010010001001000;
+  // upstream/rtl/evolution_rom_address:70
+  assign n5770 = evolution_launch_fetch_addr == 16'b0010010001011000;
+  // upstream/rtl/evolution_rom_address:70
+  assign n5773 = evolution_launch_fetch_addr == 16'b0010010001101000;
+  // upstream/rtl/evolution_rom_address:71
+  assign n5776 = evolution_launch_fetch_addr == 16'b0010010001111000;
+  // upstream/rtl/evolution_rom_address:71
+  assign n5779 = evolution_launch_fetch_addr == 16'b0010010010001000;
+  // upstream/rtl/evolution_rom_address:72
+  assign n5782 = evolution_launch_fetch_addr == 16'b0010010010011000;
+  // upstream/rtl/evolution_rom_address:72
+  assign n5785 = evolution_launch_fetch_addr == 16'b0010010010101000;
+  // upstream/rtl/evolution_rom_address:73
+  assign n5788 = evolution_launch_fetch_addr == 16'b0010010010111000;
+  // upstream/rtl/evolution_rom_address:73
+  assign n5791 = evolution_launch_fetch_addr == 16'b0010010011001000;
+  // upstream/rtl/evolution_rom_address:74
+  assign n5794 = evolution_launch_fetch_addr == 16'b0010010011011000;
+  // upstream/rtl/evolution_rom_address:74
+  assign n5797 = evolution_launch_fetch_addr == 16'b0010010011101000;
+  // upstream/rtl/evolution_rom_address:75
+  assign n5800 = evolution_launch_fetch_addr == 16'b0010010011111000;
+  // upstream/rtl/evolution_rom_address:75
+  assign n5803 = evolution_launch_fetch_addr == 16'b0010010100001000;
+  // upstream/rtl/evolution_rom_address:76
+  assign n5806 = evolution_launch_fetch_addr == 16'b0010010100011000;
+  // upstream/rtl/evolution_rom_address:76
+  assign n5809 = evolution_launch_fetch_addr == 16'b0010010100101000;
+  // upstream/rtl/evolution_rom_address:77
+  assign n5812 = evolution_launch_fetch_addr == 16'b0010010100111000;
+  // upstream/rtl/evolution_rom_address:77
+  assign n5815 = evolution_launch_fetch_addr == 16'b0010010101001000;
+  // upstream/rtl/evolution_rom_address:78
+  assign n5818 = evolution_launch_fetch_addr == 16'b0010010101011000;
+  // upstream/rtl/evolution_rom_address:78
+  assign n5821 = evolution_launch_fetch_addr == 16'b0010010101101000;
+  // upstream/rtl/evolution_rom_address:79
+  assign n5824 = evolution_launch_fetch_addr == 16'b0010010101111000;
+  // upstream/rtl/evolution_rom_address:79
+  assign n5827 = evolution_launch_fetch_addr == 16'b0010010110001000;
+  // upstream/rtl/evolution_rom_address:80
+  assign n5830 = evolution_launch_fetch_addr == 16'b0010010110011000;
+  // upstream/rtl/evolution_rom_address:80
+  assign n5833 = evolution_launch_fetch_addr == 16'b0010010110101000;
+  // upstream/rtl/evolution_rom_address:81
+  assign n5836 = evolution_launch_fetch_addr == 16'b0010010110111000;
+  // upstream/rtl/evolution_rom_address:81
+  assign n5839 = evolution_launch_fetch_addr == 16'b0010010111001000;
+  // upstream/rtl/evolution_rom_address:85
+  assign n5842 = evolution_launch_fetch_addr == 16'b0010010111011000;
+  // upstream/rtl/evolution_rom_address:85
+  assign n5845 = evolution_launch_fetch_addr == 16'b0010010111101000;
+  // upstream/rtl/evolution_rom_address:86
+  assign n5848 = evolution_launch_fetch_addr == 16'b0010010111111000;
+  // upstream/rtl/evolution_rom_address:86
+  assign n5851 = evolution_launch_fetch_addr == 16'b0010011000001000;
+  // upstream/rtl/evolution_rom_address:87
+  assign n5854 = evolution_launch_fetch_addr == 16'b0010011000011000;
+  // upstream/rtl/evolution_rom_address:87
+  assign n5857 = evolution_launch_fetch_addr == 16'b0010011000101000;
+  // upstream/rtl/evolution_rom_address:88
+  assign n5860 = evolution_launch_fetch_addr == 16'b0010011000111000;
+  // upstream/rtl/evolution_rom_address:88
+  assign n5863 = evolution_launch_fetch_addr == 16'b0010011001001000;
+  // upstream/rtl/evolution_rom_address:89
+  assign n5866 = evolution_launch_fetch_addr == 16'b0010011001011000;
+  // upstream/rtl/evolution_rom_address:33
+  assign n5867 = {n5866, n5863, n5860, n5857, n5854, n5851, n5848, n5845, n5842, n5839, n5836, n5833, n5830, n5827, n5824, n5821, n5818, n5815, n5812, n5809, n5806, n5803, n5800, n5797, n5794, n5791, n5788, n5785, n5782, n5779, n5776, n5773, n5770, n5767, n5764, n5761, n5758, n5755, n5752, n5749, n5746, n5743, n5740, n5737, n5734, n5731, n5728, n5725, n5722, n5719, n5716, n5713, n5710, n5707, n5704, n5701, n5698, n5695, n5692, n5689, n5686, n5683, n5680, n5677, n5674, n5671, n5668, n5665, n5662, n5659, n5656, n5653, n5650, n5647, n5644, n5641, n5638, n5635, n5632, n5629, n5626, n5623, n5620, n5617, n5614, n5611, n5608, n5605, n5602, n5599, n5596, n5593, n5590, n5587, n5584, n5581, n5578, n5575, n5572, n5569, n5566, n5563, n5560, n5557, n5554};
+  // upstream/rtl/evolution_rom_address:33
+  always @*
+    case (n5867)
+      105'b100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1111101111000000;
+      105'b010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1111101111000000;
+      105'b001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1111001111000000;
+      105'b000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1111001011000000;
+      105'b000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1111000110000000;
+      105'b000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1111000011000000;
+      105'b000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1110111110000000;
+      105'b000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1110111010000000;
+      105'b000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1110110111000000;
+      105'b000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1110101001000000;
+      105'b000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1110100110000000;
+      105'b000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1110100010000000;
+      105'b000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1110011001000000;
+      105'b000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1110010101000000;
+      105'b000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1110010010000000;
+      105'b000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1110001111000000;
+      105'b000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1110001011000000;
+      105'b000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1110001000000000;
+      105'b000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1110000100000000;
+      105'b000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1110000000000000;
+      105'b000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1101111100000000;
+      105'b000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1101111000000000;
+      105'b000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1101110011000000;
+      105'b000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1101101111000000;
+      105'b000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1101101011000000;
+      105'b000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1101101000000000;
+      105'b000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1101100010000000;
+      105'b000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1101011101000000;
+      105'b000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1101011001000000;
+      105'b000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1101010101000000;
+      105'b000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1101010001000000;
+      105'b000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1101001001000000;
+      105'b000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1101000101000000;
+      105'b000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1101000010000000;
+      105'b000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1100111110000000;
+      105'b000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1100111100000000;
+      105'b000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1100000000000000;
+      105'b000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1011111100000000;
+      105'b000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1011110011000000;
+      105'b000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1011101011000000;
+      105'b000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1011101000000000;
+      105'b000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1011100110000000;
+      105'b000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1011011110000000;
+      105'b000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1011011100000000;
+      105'b000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1011001100000000;
+      105'b000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1011000100000000;
+      105'b000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1010110100000000;
+      105'b000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000: n5868 = 16'b1010110010000000;
+      105'b000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000: n5868 = 16'b1010100010000000;
+      105'b000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000: n5868 = 16'b1010010010000000;
+      105'b000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000: n5868 = 16'b1010000010000000;
+      105'b000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000: n5868 = 16'b1010000000000000;
+      105'b000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000: n5868 = 16'b1001100000000000;
+      105'b000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000: n5868 = 16'b1001011000000000;
+      105'b000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000: n5868 = 16'b1001001000000000;
+      105'b000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000: n5868 = 16'b1000111000000000;
+      105'b000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000: n5868 = 16'b1000101000000000;
+      105'b000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000: n5868 = 16'b1000011000000000;
+      105'b000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000: n5868 = 16'b1000010000000000;
+      105'b000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000: n5868 = 16'b1000001000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000: n5868 = 16'b1000000000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000: n5868 = 16'b0111111110000000;
+      105'b000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000: n5868 = 16'b0111111100000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000: n5868 = 16'b0111110100000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000: n5868 = 16'b0111100100000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000: n5868 = 16'b0111011100000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000: n5868 = 16'b0111001100000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000: n5868 = 16'b0111001010000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000: n5868 = 16'b0110111010000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000: n5868 = 16'b0110101010000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000: n5868 = 16'b0110101000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000: n5868 = 16'b0110011000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000: n5868 = 16'b0110010000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000: n5868 = 16'b0110001000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000: n5868 = 16'b0110000000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000: n5868 = 16'b0101100000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000: n5868 = 16'b0101011000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000: n5868 = 16'b0101001000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000: n5868 = 16'b0101000000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000: n5868 = 16'b0100111000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000: n5868 = 16'b0100110000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000: n5868 = 16'b0100100000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000: n5868 = 16'b0100011000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000: n5868 = 16'b0100001000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000: n5868 = 16'b0100000000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000: n5868 = 16'b0011110000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000: n5868 = 16'b0011100000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000: n5868 = 16'b0011010000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000: n5868 = 16'b0011001000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000: n5868 = 16'b0010111000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000: n5868 = 16'b0010110000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000: n5868 = 16'b0010100000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000: n5868 = 16'b0010010000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000: n5868 = 16'b0010000000000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000: n5868 = 16'b0001110001000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000: n5868 = 16'b0001100001000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000: n5868 = 16'b0001011001000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000: n5868 = 16'b0001010001000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000: n5868 = 16'b0001000001000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000: n5868 = 16'b0000111111000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000: n5868 = 16'b0000110111000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000: n5868 = 16'b0000100111000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100: n5868 = 16'b0000010111000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010: n5868 = 16'b0000000111000000;
+      105'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001: n5868 = 16'b0000000110000000;
+      default: n5868 = evolution_selector_page;
+    endcase
+  // upstream/rtl/evolution_rom_address:167
+  assign n5870 = {evolution_game_page, 8'b00000000};
+  // upstream/rtl/evolution_rom_address:170
+  assign n5871 = rom_a_i[19:0]; // extract
+  // upstream/rtl/evolution_rom_address:170
+  assign n5872 = {4'b0, n5871};  // uext
+  // upstream/rtl/evolution_rom_address:167
+  assign n5873 = n5870 + n5872;
+  // upstream/rtl/evolution_rom_address:172
+  assign n5875 = evolution_3ffe == 8'b10000111;
+  // upstream/rtl/evolution_rom_address:172
+  assign n5877 = evolution_3ffe == 8'b10010111;
+  // upstream/rtl/evolution_rom_address:172
+  assign n5878 = n5875 | n5877;
+  // upstream/rtl/evolution_rom_address:173
+  assign n5880 = evolution_3ffe == 8'b11000111;
+  // upstream/rtl/evolution_rom_address:172
+  assign n5881 = n5878 | n5880;
+  // upstream/rtl/evolution_rom_address:171
+  assign n5882 = n5881 & mapper_evolution;
+  // upstream/rtl/evolution_rom_address:171
+  assign n5883 = n5882 ? n5873 : n5884;
+  // upstream/rtl/evolution_rom_address:174
+  assign n5884 = {2'b0, rom_a_i};  // uext
+endmodule

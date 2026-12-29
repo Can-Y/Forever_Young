@@ -1,0 +1,10 @@
+# Only the verified first-stage synchronizer D pins are excepted.
+set_false_path -to [get_pins {design_1_i/sms_buttons_0/inst/meta_reg[0]/D}]
+set_false_path -to [get_pins {design_1_i/sms_buttons_0/inst/meta_reg[1]/D}]
+set_false_path -to [get_pins {design_1_i/sms_buttons_0/inst/meta_reg[2]/D}]
+set_false_path -to [get_pins {design_1_i/sms_buttons_0/inst/meta_reg[3]/D}]
+set_false_path -to [get_pins {design_1_i/sms_buttons_0/inst/meta_reg[4]/D}]
+set_false_path -to [get_pins {design_1_i/sms_buttons_0/inst/meta_reg[5]/D}]
+set_false_path -to [get_pins {design_1_i/sms_buttons_0/inst/meta_reg[6]/D}]
+set_false_path -to [get_pins {design_1_i/sms_buttons_0/inst/meta_reg[7]/D}]
+set_false_path -to [get_pins {design_1_i/sms_buttons_0/inst/meta_reg[8]/D}]

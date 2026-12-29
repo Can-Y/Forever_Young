@@ -1,0 +1,55 @@
+{
+  "version": 28,
+  "arm_sha256": "475089f0484e768b3e9beea9605394363f1fdd79373a4a937eb8d7e1be330cc1",
+  "fit_sha256": "bed066edd36db8a2f1c70fa35f7f0bcb24919e9caeb82d33a899669ec3120823",
+  "cores": {
+    "nes": {
+      "sha256": "0c59f7ae8b6f5e67d765b51404f5dbc9a2b4e79eeb5ba2314535cee243afac02",
+      "usr_access": "EE34DA5F"
+    },
+    "gb": {
+      "sha256": "c216f7914081b704d74a223fbe72b913a47738ab5315c2877fe6cd27227a8c2f",
+      "usr_access": "D634FB05"
+    },
+    "gba": {
+      "sha256": "45ab48f8def6e73c2b310f8171a301efb06774155f2833e9eb6160002b55693f",
+      "usr_access": "C634D016"
+    },
+    "snes": {
+      "sha256": "29b6f708c4b1a34b6e3292dd7cbad57d621bbc695786f40019232fce07505351",
+      "usr_access": "EE34DB03"
+    },
+    "sms": {
+      "sha256": "0178b83555c0c4ac0be6a8c90004ac542b2cfe8ea2c3e1763c8bf58d7c9c5de6",
+      "usr_access": "D634DCA5"
+    },
+    "neogeo": {
+      "sha256": "357523d83b87a99c19b3fc52bb81f6d5aecb25b2966e23ca8e89d1149da348c2",
+      "usr_access": "EE35192F"
+    },
+    "gbc": {
+      "sha256": "5df11bb73d079a283028108e4799b16d69f1a75ef1f6dd151dc5033e08bb71ac",
+      "usr_access": "D634FB29"
+    },
+    "psx": {
+      "sha256": "4a64dca788a80c58ad5e7c32a7a43dc51e8b6f3846c702b85a19ce50d38b5b2f",
+      "usr_access": "E6357D1E"
+    }
+  },
+  "external_md": {
+    "sha256": "0cd1436cd7931cc9b01b13d2a62e74fe8d901eb23f8d9adaa9d78af73cf990c0",
+    "usr_access": "EE34DA69"
+  },
+  "reader_sha256": "92d615b7223630a858c77a5c21345fb06a2db3f0d9b90ce17db6afc0a63f10fc",
+  "public_arm_sha256": "03c3cb2309bf1c3e1bd605d64d8e1fca5e79207abfc416052726760316c425c4",
+  "selection_test": {
+    "P1": {
+      "presses": 160,
+      "single": 160
+    },
+    "P2": {
+      "presses": 120,
+      "single": 120
+    }
+  }
+}

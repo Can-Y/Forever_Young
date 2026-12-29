@@ -1,0 +1,140 @@
+# AX7020 / GNG
+set top v9_top
+set repo library/ip
+set defines {JTFRAME_BUTTONS=2 JTFRAME_COLORW=4 JTFRAME_MEMGEN JTFRAME_PXLCLK=6 JTFRAME_VZ80 TV80S}
+set drp {library/ip/ip/axi_dynclk_v1_0/src/mmcme2_drp.v}
+rtl {library/rtl/common/d78a5c64/joystick_decode.sv}
+rtl {library/rtl/common/joystick_i2c.sv}
+rtl {library/rtl/common/joystick_interface.v}
+rtl {library/rtl/common/axis_bilinear.sv}
+rtl {library/rtl/common/axis_scaler_mux.v}
+rtl {library/rtl/gng/T80s.v}
+rtl {library/rtl/gng/jt03.v}
+rtl {library/rtl/gng/jt03_acc.v}
+rtl {library/rtl/gng/jt12_csr.v}
+rtl {library/rtl/gng/jt12_div.v}
+rtl {library/rtl/gng_md/jt12_dout.v}
+rtl {library/rtl/gng/jt12_eg.v}
+rtl {library/rtl/gng_md/jt12_eg_cnt.v}
+rtl {library/rtl/gng_md/jt12_eg_comb.v}
+rtl {library/rtl/gng/jt12_eg_ctrl.v}
+rtl {library/rtl/gng/jt12_eg_final.v}
+rtl {library/rtl/gng_md/jt12_eg_pure.v}
+rtl {library/rtl/gng/jt12_eg_step.v}
+rtl {library/rtl/gng/jt12_exprom.v}
+rtl {library/rtl/gng/jt12_kon.v}
+rtl {library/rtl/gng_md/jt12_lfo.v}
+rtl {library/rtl/gng/jt12_logsin.v}
+rtl {library/rtl/gng/jt12_mmr.v}
+rtl {library/rtl/gng_md/jt12_mod.v}
+rtl {library/rtl/gng_md/jt12_op.v}
+rtl {library/rtl/gng/jt12_pg.v}
+rtl {library/rtl/gng_md/jt12_pg_comb.v}
+rtl {library/rtl/gng_md/jt12_pg_dt.v}
+rtl {library/rtl/gng_md/jt12_pg_inc.v}
+rtl {library/rtl/gng_md/jt12_pg_sum.v}
+rtl {library/rtl/gng_md/jt12_pm.v}
+rtl {library/rtl/gng/jt12_reg.v}
+rtl {library/rtl/gng/jt12_reg_ch.v}
+rtl {library/rtl/gng_md/jt12_rst.v}
+rtl {library/rtl/gng_md/jt12_sh.v}
+rtl {library/rtl/gng/jt12_sh_rst.v}
+rtl {library/rtl/gng/jt12_single_acc.v}
+rtl {library/rtl/gng_md/jt12_sumch.v}
+rtl {library/rtl/gng/jt12_timers.v}
+rtl {library/rtl/gng/jt12_top.v}
+rtl {library/rtl/gng/jt49.v}
+rtl {library/rtl/gng/jt49_cen.v}
+rtl {library/rtl/gng/jt49_div.v}
+rtl {library/rtl/gng/jt49_eg.v}
+rtl {library/rtl/gng/jt49_exp.v}
+rtl {library/rtl/gng/jt49_noise.v}
+rtl {library/rtl/gng/jtframe_cencross_strobe.v}
+rtl {library/rtl/gng/jtframe_dual_ram.v}
+rtl {library/rtl/gng/jtframe_dualwr_ram.v}
+rtl {library/rtl/gng/jtframe_ff.v}
+rtl {library/rtl/gng/jtframe_hd6309_arith.v}
+rtl {library/rtl/gng/jtframe_prom.v}
+rtl {library/rtl/gng/jtframe_ram.v}
+rtl {library/rtl/gng/jtframe_sh.v}
+rtl {library/rtl/gng/jtframe_sys6809.v}
+rtl {library/rtl/gng/jtframe_z80.v}
+rtl {library/rtl/gng/jtframe_z80wait.v}
+rtl {library/rtl/gng/jtgng_char.v}
+rtl {library/rtl/gng/jtgng_colmix.v}
+rtl {library/rtl/gng/jtgng_dual_ram.v}
+rtl {library/rtl/gng/jtgng_game.v}
+rtl {library/rtl/gng/jtgng_main.v}
+rtl {library/rtl/gng/jtgng_obj.v}
+rtl {library/rtl/gng/jtgng_objbuf.v}
+rtl {library/rtl/gng/jtgng_objcnt.v}
+rtl {library/rtl/gng/jtgng_objdma.v}
+rtl {library/rtl/gng/jtgng_objdraw.v}
+rtl {library/rtl/gng/jtgng_objpxl.v}
+rtl {library/rtl/gng/jtgng_scroll.v}
+rtl {library/rtl/gng/jtgng_sound.v}
+rtl {library/rtl/gng/jtgng_tile3.v}
+rtl {library/rtl/gng/jtgng_tile4.v}
+rtl {library/rtl/gng/jtgng_tilemap.v}
+rtl {library/rtl/gng/jtgng_timer.v}
+rtl {library/rtl/gng/jtgng_video.v}
+rtl {library/rtl/gng/mc6809i.v}
+rtl {library/rtl/gng/gng_audio.sv}
+rtl {library/rtl/gng/gng_bridge.sv}
+rtl {library/rtl/gng/gng_top.sv}
+rtl {library/rtl/gng/gng_video.sv}
+rtl {library/rtl/common/sms_async_mailbox.sv}
+rtl {library/rtl/common/sms_frame_token.sv}
+rtl {library/rtl/common/sms_video_cdc_xpm.sv}
+rtl {library/rtl/gng/sms_managed_bd_v2.v}
+rtl {library/rtl/gng/sms_mailbox_regs.sv}
+rtl {library/rtl/common/sms_mailbox_bd.v}
+rtl {library/rtl/common/0663615e/sms_button_cdc.v}
+rtl {library/rtl/common/sms_capture_regs.v}
+rtl {library/rtl/common/sms_capture_release_guard.v}
+rtl {library/rtl/common/sms_vdma_write_monitor.v}
+rtl {library/rtl/common/gba_axi_write_fence.sv}
+rtl {library/rtl/common/sms_axi_write_tap.v}
+rtl {library/rtl/common/sms_write_status_cdc.v}
+rtl {library/rtl/common/sms_fault_or.v}
+rtl {library/rtl/gng/sms_clock_monitored.v}
+rtl {library/rtl/common/sms_lock_supervisor.v}
+rtl {library/rtl/common/sms_rom_fail_guard.sv}
+rtl {library/rtl/common/sms_rom_guard_bd.v}
+rtl {library/rtl/common/1ed11c9c/sms_static_clock_monitored.v}
+rtl {library/rtl/common/sms_ready_and.v}
+rtl {library/rtl/common/sms_clock_watchdog.v}
+rtl {library/rtl/common/sms_capture_inhibit.v}
+rtl {library/rtl/common/sms_axi_read_retire.sv}
+rtl {library/rtl/common/sms_axi_read_tap.v}
+rtl {library/rtl/common/sms_usb_abi32.sv} file_type {Verilog}
+rtl {library/rtl/common/sms_usr_access.v}
+rtl {library/rtl/common/sms_usb_full_select.v}
+rtl {library/rtl/common/sms_fatal_source.v}
+rtl {library/rtl/common/sms_boot_reset_source.v}
+rtl {library/rtl/common/sms_vdma_boot_reset.v}
+rtl {library/rtl/common/sms_vdma_axis_boot_gate.v}
+rtl {library/rtl/common/sms_axil_fence_ctrl.v}
+rtl {library/rtl/common/sms_vdma_halted_evidence.v}
+rtl {library/rtl/common/sms_vdma_lite_tap.v}
+rtl {library/rtl/common/sms_vdma_resetn_sync.v}
+rtl {library/rtl/common/sms_vdma_converter_reset.v}
+rtl {library/rtl/common/ee097d87/snes_capture_transaction.sv}
+rtl {library/rtl/common/33da0005/sms_capture_transaction_bd.v}
+rtl {library/rtl/common/sms_capture_stop_proof.v}
+rtl {library/rtl/common/sms_capture_arm_source.v}
+rtl {library/rtl/common/sms_mm_lite_tap.v}
+rtl {library/rtl/common/tv24_link.v}
+rtl {library/rtl/common/tv24_pixels.v}
+rtl {library/rtl/common/tv24_regs.v}
+rtl {library/rtl/gng/v9_bd.v}
+rtl {library/rtl/common/pcm_axi.sv}
+rtl {library/rtl/cps1_gng/v9_top.v}
+design_bd {library/bd/gng/design_1.bd}
+constraint {library/xdc/common/hdmi_out.xdc} used_in {synthesis implementation}
+constraint {library/xdc/common/ax7020_joystick_3v3.xdc} used_in {synthesis implementation}
+constraint {library/xdc/common/ax7020_scaler_cdc.xdc} used_in {implementation}
+constraint {library/xdc/gng/sms_usr_access_timestamp.xdc} used_in {implementation}
+constraint {library/xdc/common/sms_usb_abi32_cdc.xdc} used_in {implementation}
+constraint {library/xdc/common/sms_hdmi_serial_clock.xdc} used_in {implementation}
+constraint {library/xdc/gng/sms_candidate_cdc_timing.xdc} used_in {implementation}
