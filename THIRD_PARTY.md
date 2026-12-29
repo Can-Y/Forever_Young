@@ -1,6 +1,8 @@
 # 第三方来源与许可范围
 
-下表是源码来源与基准提交，并不代表已为全部自研或第三方文件指定相同许可。保留文件头、[上游许可与声明](LICENSES)、[Monocypher](ps/vendor/monocypher/LICENCE.md)、[DejaVu](ps/ax7z020_linux/menu/DejaVu-LICENSE) 和 [Noto](ps/ax7z020_linux/menu/Noto-OFL.txt)。涉及语言迁移的模块包含按板级参数展开的 Verilog。若需再分发，请逐项核对源代码提供、修改标注和署名要求。自研部分尚未另行授予开源许可。
+除另有声明外，Forever_Young 的原创代码采用 [GNU GPL 第 3 版或任何后续版本](LICENSE)（`GPL-3.0-or-later`）。根目录的许可证不改变上游代码、衍生文件或素材的授权。请优先查阅对应文件的 SPDX 标识、版权头和上游许可。例如 [WonderSwan 视频模块](library/rtl/ws/ws_video.v) 明确标注 `GPL-2.0-only`，[Atari 7800](LICENSES/atari7800.txt) 使用 MIT 许可。
+
+下表列出源码来源及基准提交。请保留文件头、[上游许可与声明](LICENSES)、[Monocypher](ps/vendor/monocypher/LICENCE.md)、[DejaVu](ps/ax7z020_linux/menu/DejaVu-LICENSE) 和 [Noto](ps/ax7z020_linux/menu/Noto-OFL.txt) 的许可文本。涉及语言迁移的模块包含按板级参数展开的 Verilog。再分发时，请逐项核对源代码提供、修改标注和署名要求。
 
 - [Atari 5200](LICENSES/atari5200.txt) 有非商业使用限制。涉及该实现的文件与启动数据均从本仓库排除，三合一工程保留接口与本地输入清单。另见 [Altirra 声明](LICENSES/altirra.html)。
 - 厂商生成的板级封装、器件参考设计与启动数据未随包分发。完整工程只接受 [清单](docs/local-inputs.json) 中匹配的本地输入。接口元数据、可编辑 Verilog 和约束保留在源码树。Vivado 和厂商 IP 由用户本机提供。

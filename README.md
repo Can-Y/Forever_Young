@@ -137,7 +137,9 @@ GameSender 默认连接板端 `192.168.1.222:4242`，配对码显示在板端接
 
 本仓库提供源码和重建脚本。制作可启动 SD 卡还需自行准备启动链、设备树、Linux 内核和根文件系统。游戏、ROM、BIOS、商业封面、存档、签名私钥及成品固件均不随包分发。
 
-自研部分尚未单独授予开源许可。第三方组件保留各自条款，Atari 5200 的部分实现有非商业使用限制，相关文件已排除。再分发前请查阅[第三方来源与许可](THIRD_PARTY.md)及[许可文件](LICENSES)。
+除另有声明外，Forever_Young 的原创代码（包括 RTL、PS 软件、上位机和构建脚本）采用 [GNU 通用公共许可证第 3 版或任何后续版本](LICENSE)（`GPL-3.0-or-later`），与 [MiSTer 主程序的许可声明](https://github.com/MiSTer-devel/Main_MiSTer/blob/master/main.cpp#L7-L11)一致。
+
+第三方组件及其衍生代码仍按各自的许可条款分发。Atari 5200 的部分实现有非商业使用限制，相关文件已排除。再分发前请查阅[第三方来源与许可](THIRD_PARTY.md)及[许可文件](LICENSES)。
 
 [返回顶部](#forever_young) · [Read in English](#english)
 
@@ -274,6 +276,8 @@ GameSender connects to the board at `192.168.1.222:4242` by default. Enter the p
 
 This repository contains source code and rebuild scripts. A bootable SD card also needs a boot chain, device tree, Linux kernel, and root filesystem. Games, ROM images, BIOS files, commercial cover art, saves, signing keys, and prebuilt firmware are excluded.
 
-No separate open-source license has been granted for the project's original code. Third-party components retain their own terms. Parts of the Atari 5200 implementation have non-commercial restrictions and are excluded. Review the [third-party notices](THIRD_PARTY.md) and [license files](LICENSES) before redistributing.
+Unless otherwise stated, the original code in Forever_Young, including RTL, PS software, host tools, and build scripts, is licensed under the [GNU General Public License, version 3 or, at your option, any later version](LICENSE) (`GPL-3.0-or-later`). This follows the [license notice in MiSTer’s main program](https://github.com/MiSTer-devel/Main_MiSTer/blob/master/main.cpp#L7-L11).
+
+Third-party components and derivative works remain subject to their respective licenses. Parts of the Atari 5200 implementation have non-commercial restrictions and are excluded. Review the [third-party notices](THIRD_PARTY.md) and [license files](LICENSES) before redistributing.
 
 [Back to top](#forever_young) · [简体中文](#简体中文)
